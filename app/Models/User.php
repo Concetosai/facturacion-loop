@@ -6,6 +6,8 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -21,7 +23,7 @@ use Illuminate\Notifications\Notifiable;
     'password',
     'remember_token',
 ])]
-final class User extends Authenticatable
+final class User extends Authenticatable implements FilamentUser
 {
     /**
      * @use HasFactory<UserFactory>
@@ -41,5 +43,17 @@ final class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Determina si el usuario puede acceder al panel de Filament.
+     */
+    public function canAccessPanel(Panel $panel): bool
+    {
+        // Opción rápida para probar (permite a cualquier usuario autenticado):
+        // return true;
+
+        // Opción recomendada: solo el admin sembrado por AdminUserSeeder
+        return $this->email === 'conceptosaimx@gmail.com';
     }
 }
