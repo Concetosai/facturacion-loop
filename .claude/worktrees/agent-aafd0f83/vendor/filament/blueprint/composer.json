@@ -1,0 +1,14 @@
+{
+  "name": "filament/blueprint",
+  "description": "Guidelines for AI agents to produce detailed Filament implementation plans.",
+  "license": "proprietary",
+  "homepage": "https://github.com/filamentphp/filament",
+  "support": {
+    "issues": "https://github.com/filamentphp/filament/issues",
+    "source": "https://github.com/filamentphp/filament"
+  },
+  "require": {
+    "filament/support": "^5.0",
+    "laravel/boost": "^1.8|^2.0"
+  }
+}

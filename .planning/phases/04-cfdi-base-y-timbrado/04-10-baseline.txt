@@ -1,0 +1,40 @@
+
+  [90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[33;1ms[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m[90;1m.[39;22m
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Cfdi\ValidateCfdiXsdActionTest[22m [90m>[39m it… [41;1m ErrorException [49;22m  
+[39;1m  DOMDocument::schemaValidate(): Invalid Schema[39;22m
+
+  at [32mapp/Actions/Cfdi/ValidateCfdiXsdAction.php[39m:[32m31[39m
+     27▕         try {
+     28▕             $dom = new DOMDocument();
+     29▕             $dom->loadXML($xml, LIBXML_NONET);
+     30▕ 
+  ➜  31▕             if (! $dom->schemaValidate(base_path('docs/resources/cfdiv40.xsd'))) {
+     32▕                 $errors = array_map(
+     33▕                     static fn (LibXMLError $error): string => trim($error->message).' (line '.$error->line.')',
+     34▕                     libxml_get_errors(),
+     35▕                 );
+
+  [33m1   [39m[39;1mtests/Feature/Cfdi/ValidateCfdiXsdActionTest.php[39;22m:[39;1m14[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Cfdi\ValidateCfdiXsdActionTest[22m [90m>[39m it throws CfdiVali…   
+[39;1m  Failed asserting that exception of type "ErrorException" matches expected exception "App\Exceptions\Pac\CfdiValidationException". Message was: "DOMDocument::schemaValidate(): Invalid Schema" at
+/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php:258
+/var/www/html/app/Actions/Cfdi/ValidateCfdiXsdAction.php:31
+/var/www/html/tests/Feature/Cfdi/ValidateCfdiXsdActionTest.php:22
+.[39;22m
+
+
+  [90mTests:[39m    [31;1m2 failed[39;22m[90m,[39m[39m [39m[33;1m1 skipped[39;22m[90m,[39m[39m [39m[32;1m70 passed[39;22m[90m (236 assertions)[39m
+  [90mDuration:[39m [39m8.13s[39m
+
+
+# REMAINS RED FOR 04-11: ValidateCfdiXsdActionTest (2 failing tests)
+# Root cause: docs/resources/cfdiv40.xsd references remote SAT schemas via HTTP
+# (catCFDI.xsd, tdCFDI.xsd). With LIBXML_NONET enforced the import chain
+# fails and libxml raises "Invalid Schema". Offline XSD bundle required.
+# This is NOT a CR-01/CR-02 orchestrator gate — it's a separate deferred item
+# tracked under plan 04-10 deviations. Fix path: bundle the full SAT XSD
+# chain under docs/resources/ and rewrite schemaLocation imports to local
+# paths, OR delegate validation to cfdiutils' XmlResolver (which caches).

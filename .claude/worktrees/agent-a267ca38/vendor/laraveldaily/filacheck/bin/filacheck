@@ -1,0 +1,289 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Filacheck\Fixer\CodeFixer;
+use Filacheck\Reporting\ReporterFactory;
+use Filacheck\FilacheckServiceProvider;
+use Filacheck\Rules\BladeRule;
+use Filacheck\Rules\ExtraPathRule;
+use Filacheck\Scanner\ResourceScanner;
+use Filacheck\Support\GitDirtyFiles;
+use Filacheck\Support\RuleRegistry;
+use Filacheck\Support\RunContext;
+use Symfony\Component\Console\Output\ConsoleOutput;
+
+// Autoload handling for different installation contexts
+$autoloadPaths = array_filter([
+    $GLOBALS['_composer_autoload_path'] ?? null, // Composer bin proxy (most reliable)
+    __DIR__.'/../../../autoload.php',            // Installed as dependency
+    __DIR__.'/../../../../vendor/autoload.php',  // Laravel project context
+    __DIR__.'/../vendor/autoload.php',           // Package development
+]);
+
+$autoloaded = false;
+foreach ($autoloadPaths as $autoloadPath) {
+    if (file_exists($autoloadPath)) {
+        require $autoloadPath;
+        $autoloaded = true;
+        break;
+    }
+}
+
+if (! $autoloaded) {
+    fwrite(STDERR, "Error: Could not find autoloader. Run 'composer install' first.\n");
+    exit(1);
+}
+
+function isAbsolutePath(string $path): bool
+{
+    return str_starts_with($path, '/') || preg_match('/^[A-Za-z]:[\\\\\/]/', $path) === 1;
+}
+
+$output = new ConsoleOutput();
+
+// Parse arguments
+$args = array_slice($argv, 1);
+$path = null;
+$verbose = false;
+$fix = false;
+$dryRun = false;
+$backup = false;
+$dirty = false;
+$showHelp = false;
+$showVersion = false;
+
+foreach ($args as $arg) {
+    if ($arg === '--help' || $arg === '-h') {
+        $showHelp = true;
+    } elseif ($arg === '--version' || $arg === '-V') {
+        $showVersion = true;
+    } elseif ($arg === '--detailed' || $arg === '-d') {
+        $verbose = true;
+    } elseif ($arg === '--fix') {
+        $fix = true;
+    } elseif ($arg === '--dry-run') {
+        $dryRun = true;
+    } elseif ($arg === '--backup') {
+        $backup = true;
+    } elseif ($arg === '--dirty') {
+        $dirty = true;
+    } elseif (! str_starts_with($arg, '-')) {
+        $path = $arg;
+    }
+}
+
+$version = fn () => trim(shell_exec('git describe --tags --abbrev=0 2>/dev/null') ?? '') ?: 'dev';
+
+if ($showVersion) {
+    $output->writeln('FilaCheck <info>'.$version().'</info>');
+    exit(0);
+}
+
+if ($showHelp) {
+    $output->writeln('FilaCheck <info>'.$version().'</info>');
+    $output->writeln('');
+    $output->writeln('<fg=yellow>Usage:</>');
+    $output->writeln('  filacheck [path] [options]');
+    $output->writeln('');
+    $output->writeln('<fg=yellow>Arguments:</>');
+    $output->writeln('  path                  Directory or file to scan (default: app/Filament)');
+    $output->writeln('');
+    $output->writeln('<fg=yellow>Options:</>');
+    $output->writeln('  -d, --detailed        Show detailed output with rule categories');
+    $output->writeln('  --fix                 Automatically fix issues where possible');
+    $output->writeln('  --dry-run             Preview fix changes without modifying files');
+    $output->writeln('  --backup              Create backup files when fixing (requires --fix)');
+    $output->writeln('  --dirty               Only scan files with uncommitted git changes');
+    $output->writeln('  -h, --help            Display this help message');
+    $output->writeln('  -V, --version         Display version');
+    $output->writeln('');
+    $output->writeln('<fg=yellow>Examples:</>');
+    $output->writeln('  filacheck                           Scan app/Filament directory');
+    $output->writeln('  filacheck app/Filament/Resources    Scan specific directory');
+    $output->writeln('  filacheck app/Filament/Resources/UserResource.php    Scan specific file');
+    $output->writeln('  filacheck --detailed                Show detailed report');
+    $output->writeln('  filacheck --fix                     Auto-fix issues');
+    $output->writeln('  filacheck --dry-run                 Preview fixes without writing files');
+    $output->writeln('  filacheck --fix --dry-run           Preview fixes without writing files');
+    $output->writeln('  filacheck --fix --backup            Auto-fix with backups');
+    $output->writeln('  filacheck --dirty                   Scan only dirty files');
+    $output->writeln('  filacheck --dirty --fix             Auto-fix only dirty files');
+    exit(0);
+}
+
+if ($dryRun) {
+    $fix = true;
+}
+
+// Default path
+if ($path === null) {
+    $path = getcwd().DIRECTORY_SEPARATOR.'app'.DIRECTORY_SEPARATOR.'Filament';
+}
+
+// Make relative paths absolute
+if (! isAbsolutePath($path)) {
+    $path = getcwd().DIRECTORY_SEPARATOR.$path;
+}
+
+if (! $dirty && ! is_dir($path) && ! is_file($path)) {
+    $output->writeln("<fg=red>Error:</> Path not found: {$path}");
+    exit(1);
+}
+
+$scanner = new ResourceScanner();
+
+$registry = new RuleRegistry();
+
+$registry->register(FilacheckServiceProvider::cliRules());
+
+// Pro rules (auto-detected if installed). Pro's cliRules() may also call
+// RunContext::markAgent() and ReporterFactory::override() as a side effect
+// when an AI coding agent is detected (pao-style).
+$proProvider = 'FilacheckPro\\FilacheckProServiceProvider';
+if (class_exists($proProvider)) {
+    $rules = method_exists($proProvider, 'cliRules')
+        ? $proProvider::cliRules()
+        : $proProvider::rules();
+    $registry->register($rules);
+}
+
+// In agent mode, force --fix so CodeFixer applies all auto-fixable issues
+// with byte-precise positions before any structured reporter (e.g.
+// JsonReporter) emits output. This avoids handing the agent ambiguous
+// search/replace strings for fixes the tool can already apply itself.
+if (RunContext::isAgent()) {
+    $fix = true;
+}
+
+// Progress text goes to stderr so stdout stays clean for parseable
+// reporter output (e.g. JsonReporter when an AI agent is detected). In
+// agent mode the progress chatter is suppressed entirely so the agent
+// gets a clean single-line JSON document on stdout and nothing else.
+if (! RunContext::isAgent()) {
+    $progress = $output->getErrorOutput();
+    if ($dirty) {
+        $progress->writeln('Scanning dirty files...');
+    } else {
+        $progress->writeln("Scanning: <fg=gray>{$path}</>");
+    }
+    $progress->writeln('');
+}
+
+foreach ($registry->all() as $rule) {
+    $scanner->addRule($rule);
+}
+
+if ($dirty) {
+    $dirtyFiles = GitDirtyFiles::get(getcwd());
+
+    if ($dirtyFiles === null) {
+        $output->writeln('<fg=red>Error:</> Could not determine dirty files. Are you in a git repository?');
+        exit(1);
+    }
+
+    if (empty($dirtyFiles)) {
+        $output->writeln('<fg=green>No dirty files found. Nothing to scan.</>');
+        exit(0);
+    }
+
+    // Build all scannable paths (main path + extra paths + blade dir)
+    // Use realpath() to normalize paths (resolve symlinks) so they match
+    // the canonical paths returned by GitDirtyFiles
+    $scanPaths = [];
+
+    $resolvedPath = realpath($path);
+    if ($resolvedPath !== false) {
+        $scanPaths[] = $resolvedPath;
+    }
+
+    $extraPathRules = array_filter($scanner->getRules(), fn ($rule) => $rule instanceof ExtraPathRule);
+    foreach ($extraPathRules as $rule) {
+        foreach ($rule->extraScanPaths() as $extraPath) {
+            $fullPath = realpath(getcwd().DIRECTORY_SEPARATOR.$extraPath);
+            if ($fullPath !== false && is_dir($fullPath)) {
+                $scanPaths[] = $fullPath;
+            }
+        }
+    }
+
+    $hasBladeRules = ! empty(array_filter($scanner->getRules(), fn ($rule) => $rule instanceof BladeRule));
+    if ($hasBladeRules) {
+        $bladeDir = realpath(getcwd().DIRECTORY_SEPARATOR.'resources'.DIRECTORY_SEPARATOR.'views'.DIRECTORY_SEPARATOR.'filament');
+        if ($bladeDir !== false) {
+            $scanPaths[] = $bladeDir;
+        }
+    }
+
+    $violations = [];
+
+    foreach ($dirtyFiles as $file) {
+        // Only scan files that fall within one of our scan paths
+        $inScope = false;
+        foreach ($scanPaths as $scanPath) {
+            if (str_starts_with($file, $scanPath)) {
+                $inScope = true;
+                break;
+            }
+        }
+
+        if (! $inScope) {
+            continue;
+        }
+
+        if (str_ends_with($file, '.blade.php') && $hasBladeRules) {
+            $bladeViolations = $scanner->scanBladeFile($file, getcwd());
+            $violations = array_merge($violations, $bladeViolations);
+        } elseif (str_ends_with($file, '.php')) {
+            $fileViolations = $scanner->scan($file, getcwd());
+            $violations = array_merge($violations, $fileViolations);
+        }
+    }
+} else {
+    $violations = $scanner->scan($path, getcwd());
+
+    // Extra paths from rules (e.g., app/Models for enum rules)
+    $extraPathRules = array_filter($scanner->getRules(), fn ($rule) => $rule instanceof ExtraPathRule);
+
+    if (! empty($extraPathRules)) {
+        $extraPaths = [];
+        foreach ($extraPathRules as $rule) {
+            foreach ($rule->extraScanPaths() as $extraPath) {
+                $extraPaths[$extraPath] = true;
+            }
+        }
+
+        foreach (array_keys($extraPaths) as $extraPath) {
+            $fullPath = getcwd().DIRECTORY_SEPARATOR.$extraPath;
+            // Skip if already covered by the main scan path
+            if (is_dir($fullPath) && ! str_starts_with($fullPath, $path) && ! str_starts_with($path, $fullPath)) {
+                $extraViolations = $scanner->scan($fullPath, getcwd());
+                $violations = array_merge($violations, $extraViolations);
+            }
+        }
+    }
+
+    $hasBladeRules = array_filter($scanner->getRules(), fn ($rule) => $rule instanceof BladeRule);
+
+    if (! empty($hasBladeRules)) {
+        $bladeDir = getcwd().DIRECTORY_SEPARATOR.'resources'.DIRECTORY_SEPARATOR.'views'.DIRECTORY_SEPARATOR.'filament';
+        $bladeViolations = $scanner->scanBladeFiles($bladeDir, getcwd());
+        $violations = array_merge($violations, $bladeViolations);
+    }
+}
+
+$reporter = ReporterFactory::make($output, $verbose);
+
+if ($fix && count($violations) > 0) {
+    $fixer = new CodeFixer();
+    $fixResults = $fixer->fix($violations, $backup, $dryRun);
+
+    $reporter->reportWithFixes($scanner->getRules(), $violations, $fixResults);
+
+    exit($fixResults['skipped'] > 0 ? 1 : 0);
+}
+
+$reporter->report($scanner->getRules(), $violations);
+
+exit(count($violations) > 0 ? 1 : 0);

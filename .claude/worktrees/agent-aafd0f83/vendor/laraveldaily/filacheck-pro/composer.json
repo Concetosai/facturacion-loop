@@ -1,0 +1,51 @@
+{
+    "name": "laraveldaily/filacheck-pro",
+    "description": "Premium FilaCheck rules - performance optimization, best practices, and advanced static analysis",
+    "keywords": ["filament", "static-analysis", "lint", "laravel", "livewire", "code-quality", "performance"],
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Povilas Korop",
+            "email": "povilas@laraveldaily.com"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "~/packages/*"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "laraveldaily/filacheck": "^1.0",
+        "shipfastlabs/agent-detector": "^1.1"
+    },
+    "require-dev": {
+        "pestphp/pest": "^3.0|^4.0",
+        "orchestra/testbench": "^9.0|^10.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "FilacheckPro\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "FilacheckPro\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "FilacheckPro\\FilacheckProServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

@@ -1,0 +1,159 @@
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Unit\Data\CfdiDataMapperTest[39m
+  [32;1m✓[39;22m[90m [39m[90mmaps cfdi to data with full fidelity[39m[90m                                [39m [90m0.56s[39m  
+  [32;1m✓[39;22m[90m [39m[90mfecha defaults to mexico city when null[39m[90m                             [39m [90m0.05s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Actions\Calculations\CalculateCfdiTotalsActionTest[39m
+  [32;1m✓[39;22m[90m [39m[90mone concepto: qty 2 @ 100 with IVA 16% → importe 200, traslados 32,[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mtwo conceptos with per-line discount: subtotal sums, descuento sums[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mretencion ISR 10.6667% on base 1000 rounds HALF_EVEN to 106.67[39m[90m      [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mquantity 3 @ 33.333333 rounds HALF_EVEN: importe = 100.00 (no float[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mcombined: two lines with IVA traslado and ISR retencion[39m[90m             [39m [90m0.02s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Cfdi\AssignFolioActionTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit returns sequential folios and increments siguiente_folio[39m[90m         [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit starts from siguiente_folio 1 by default[39m[90m                         [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit uses DB transaction with lockForUpdate[39m[90m                           [39m [90m0.02s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Cfdi\BuildCfdiXmlActionTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit builds CFDI 4.0 XML with single IVA concepto[39m[90m                     [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit omits TipoCambio when Moneda is MXN[39m[90m                              [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit includes TipoCambio when Moneda is USD[39m[90m                           [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit includes CfdiRelacionados node when data present[39m[90m                 [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit uses America/Mexico_City timezone for Fecha when null[39m[90m            [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit preserves leading zeros in LugarExpedicion[39m[90m                       [39m [90m0.03s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Cfdi\CreateCfdiDraftActionTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit persists CFDI Draft without folio and without fecha[39m[90m              [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit recalculates totals using CalculateCfdiTotalsAction[39m[90m              [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit creates cfdi_relacionados when present[39m[90m                           [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit throws when conceptos empty[39m[90m                                      [39m [90m0.04s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Cfdi\FolioConcurrencyTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit assigns ten unique sequential folios in a tight loop[39m[90m             [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit increments two series on the same emisor independently[39m[90m           [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit produces no duplicate folios under a 50-call stress loop[39m[90m         [39m [90m0.07s[39m  
+
+  [30;43;1m WARN [39;49;22m[39m Tests\Feature\Cfdi\SealCfdiActionTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit injects Sello NoCertificado Certificado attributes[39m[90m               [39m [90m0.05s[39m  
+  [33;1m-[39;22m[90m [39m[90mit produces XML that passes XSD after sealing[39m[90m [39m[33m→ Offline XSD bundle[39m[90m… [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit NoCertificado is decimal string not binary[39m[90m                       [39m [90m0.04s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Cfdi\StampCfdiActionTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit persists TFD fields on success[39m[90m                                   [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit recovers from 307 fault by calling recoverStamped[39m[90m                [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit marks Cfdi Failed on PacCommunicationException[39m[90m                   [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit throws when no active CSD exists[39m[90m                                 [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit refuses to timbrar when cfdi has no serie[39m[90m                        [39m [90m0.06s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Cfdi\StampCfdiJobDispatchTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit dispatches job on queue[39m[90m                                          [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit is async (implements ShouldQueue)[39m[90m                                [39m [90m0.03s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Cfdi\StampCfdiPipelineIntegrationTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit runs the full Draft→Stamped pipeline against a fake PAC success[39m[90m  [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit recovers end-to-end from a 307 already-stamped response[39m[90m          [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit marks the CFDI Failed and rethrows on PAC communication failure[39m[90m  [39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit invokes the PAC call OUTSIDE any StampCfdiAction DB transaction[39m[90m  [39m [90m0.06s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit does NOT roll back folio/fecha when Phase 4 persistence fails af[39m[90m…[39m [90m0.07s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit does not reassign folio or fecha on a retry after failure[39m[90m        [39m [90m0.07s[39m  
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\Cfdi\ValidateCfdiXsdActionTest[39m
+  [31;1m⨯[39;22m[90m [39m[90mit passes valid CFDI 4.0 XML[39m[90m                                        [39m [90m0.03s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mit throws CfdiValidationException on invalid XML[39m[90m                    [39m [90m0.03s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Filament\CfdiResource\CreateCfdiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit creates a CFDI Ingreso draft with one concepto[39m[90m                   [39m [90m0.29s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Filament\CfdiResource\CreateEgresoTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit creates a CFDI Egreso with a cfdi_relacionados row referencing a[39m[90m…[39m [90m0.27s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Filament\CfdiResource\StampCfdiActionTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit dispatches StampCfdiJob and leaves status Draft so StampCfdiActi[39m[90m…[39m [90m0.14s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Filament\InvoiceSerieResource\InvoiceSerieResourceTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit admin creates a new InvoiceSerie[39m[90m                                 [39m [90m0.11s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit admin lists InvoiceSeries[39m[90m                                        [39m [90m0.08s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Models\CfdiModelTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit persists a Cfdi in Draft status without folio[39m[90m                    [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit has conceptos HasMany relationship[39m[90m                               [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit has cfdiRelacionados HasMany relationship[39m[90m                        [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit concepto has impuestos HasMany relationship[39m[90m                      [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit CfdiBuilder::whereDraft filters by status[39m[90m                        [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit stamped state produces uuid and Stamped status[39m[90m                   [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit cascades delete to conceptos when force deleted[39m[90m                  [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit supports soft delete[39m[90m                                             [39m [90m0.04s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Models\InvoiceSerieModelTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit creates an InvoiceSerie with siguiente_folio=1[39m[90m                   [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit belongs to an Emisor[39m[90m                                             [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit enforces unique (emisor_id, codigo) combination[39m[90m                  [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit has cfdis HasMany relationship[39m[90m                                   [39m [90m0.04s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Models\ReceptorTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit has usoCfdi BelongsTo relationship[39m[90m                               [39m [90m0.03s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Models\UsoCfdiTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit can be created via factory[39m[90m                                       [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit uses string primary key[39m[90m                                          [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit does not auto-increment[39m[90m                                          [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit casts boolean fields correctly[39m[90m                                   [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit casts date fields correctly[39m[90m                                      [39m [90m0.03s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Pac\FinkokPacServiceTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit maps a successful StampingResult to a PacStampResult[39m[90m             [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit throws CfdiAlreadyStampedException on fault 307[39m[90m                  [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit throws PacCommunicationException on generic fault[39m[90m                [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit recoverStamped uses stampedServiceFactory and returns PacStampRe[39m[90m…[39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit wraps transport exceptions as PacCommunicationException[39m[90m          [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit resolves FinkokPacService from the container via PacServiceInter[39m[90m…[39m [90m0.03s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Pac\IdempotencyHashTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit produces a deterministic sha256 hex of 64 chars[39m[90m                  [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit is not affected by xml_pre_stamp mutations on retry[39m[90m              [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit changes the hash when fecha changes[39m[90m                              [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit produces different hashes for different totals on same emisor/se[39m[90m…[39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit produces different hashes before and after folio assignment[39m[90m      [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit changes the hash when folio changes[39m[90m                              [39m [90m0.03s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Pac\PacServiceBindingTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit FinkokSettings singleton resolves from container[39m[90m                 [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mit PacServiceInterface exists as contract[39m[90m                           [39m [90m0.03s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Rules\ValidaRfcTest[39m
+  [32;1m✓[39;22m[90m [39m[90mit trims whitespace before validation[39m[90m                               [39m [90m0.03s[39m  
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Cfdi\ValidateCfdiXsdActionTest[22m [90m>[39m it… [41;1m ErrorException [49;22m  
+[39;1m  DOMDocument::schemaValidate(): Invalid Schema[39;22m
+
+  at [32mapp/Actions/Cfdi/ValidateCfdiXsdAction.php[39m:[32m31[39m
+     27▕         try {
+     28▕             $dom = new DOMDocument();
+     29▕             $dom->loadXML($xml, LIBXML_NONET);
+     30▕ 
+  ➜  31▕             if (! $dom->schemaValidate(base_path('docs/resources/cfdiv40.xsd'))) {
+     32▕                 $errors = array_map(
+     33▕                     static fn (LibXMLError $error): string => trim($error->message).' (line '.$error->line.')',
+     34▕                     libxml_get_errors(),
+     35▕                 );
+
+  [33m1   [39m[39;1mtests/Feature/Cfdi/ValidateCfdiXsdActionTest.php[39;22m:[39;1m14[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Cfdi\ValidateCfdiXsdActionTest[22m [90m>[39m it throws CfdiVali…   
+[39;1m  Failed asserting that exception of type "ErrorException" matches expected exception "App\Exceptions\Pac\CfdiValidationException". Message was: "DOMDocument::schemaValidate(): Invalid Schema" at
+/var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php:258
+/var/www/html/app/Actions/Cfdi/ValidateCfdiXsdAction.php:31
+/var/www/html/tests/Feature/Cfdi/ValidateCfdiXsdActionTest.php:22
+.[39;22m
+
+
+  [90mTests:[39m    [31;1m2 failed[39;22m[90m,[39m[39m [39m[33;1m1 skipped[39;22m[90m,[39m[39m [39m[32;1m76 passed[39;22m[90m (249 assertions)[39m
+  [90mDuration:[39m [39m4.34s[39m
+
+
+# 04-11 STATUS: GREEN for CR-01/CR-02/WR-05 scope
+# 76 passed / 2 failed / 1 skipped
+# Remaining 2 reds (ValidateCfdiXsdActionTest) are pre-existing,
+# deferred per 04-10 baseline (offline XSD bundle work, out of scope for 04-11).

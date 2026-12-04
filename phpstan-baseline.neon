@@ -1,0 +1,499 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \$cantidad of class App\\Data\\CfdiConceptoData constructor expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Calculations/CalculateCfdiTotalsAction.php
+
+		-
+			message: '#^Parameter \$descuento of class App\\Data\\CfdiConceptoData constructor expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Calculations/CalculateCfdiTotalsAction.php
+
+		-
+			message: '#^Parameter \$importe of class App\\Data\\CfdiConceptoData constructor expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Calculations/CalculateCfdiTotalsAction.php
+
+		-
+			message: '#^Parameter \$valor_unitario of class App\\Data\\CfdiConceptoData constructor expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Calculations/CalculateCfdiTotalsAction.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between numeric\-string and '''' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Actions/Calculations/CalculateCfdiTotalsAction.php
+
+		-
+			message: '#^Anonymous function should return App\\Models\\Cfdi but returns App\\Models\\Cfdi\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Actions/Cfdi/CreateCfdiDraftAction.php
+
+		-
+			message: '#^Parameter \$idempotencyHash of class App\\Data\\Pac\\PacStampRequest constructor expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Cfdi/StampCfdiAction.php
+
+		-
+			message: '#^Property App\\Models\\Cfdi\:\:\$csd_id \(int\<0, max\>\|null\) does not accept int\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Actions/Cfdi/StampCfdiAction.php
+
+		-
+			message: '#^Property App\\Models\\Cfdi\:\:\$fecha \(Illuminate\\Support\\Carbon\|null\) does not accept Carbon\\CarbonImmutable\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Actions/Cfdi/StampCfdiAction.php
+
+		-
+			message: '#^Property App\\Models\\Cfdi\:\:\$fecha_timbrado \(Illuminate\\Support\\Carbon\|null\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Actions/Cfdi/StampCfdiAction.php
+
+		-
+			message: '#^Property App\\Models\\Cfdi\:\:\$folio \(int\<0, max\>\|null\) does not accept int\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Actions/Cfdi/StampCfdiAction.php
+
+		-
+			message: '#^Anonymous function should return App\\Models\\Cfdi but returns App\\Models\\Cfdi\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Actions/Cfdi/UpdateCfdiDraftAction.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Receptor\:\:\$regimen_fiscal_clave\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Data/CfdiDataMapper.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\RegimenFiscal\:\:\$clave\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Data/CfdiDataMapper.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 6
+			path: app/Data/CfdiDataMapper.php
+
+		-
+			message: '#^Parameter \$emisor_regimen_fiscal of class App\\Data\\CfdiData constructor expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Data/CfdiDataMapper.php
+
+		-
+			message: '#^Parameter \$receptor_regimen_fiscal of class App\\Data\\CfdiData constructor expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Data/CfdiDataMapper.php
+
+		-
+			message: '#^Parameter \$tipo of class App\\Data\\CfdiConceptoImpuestoData constructor expects ''retencion''\|''traslado'', string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Data/CfdiDataMapper.php
+
+		-
+			message: '#^Parameter \$tipo_comprobante of class App\\Data\\CfdiData constructor expects ''E''\|''I''\|''P'', ''E''\|''I''\|''N''\|''P''\|''T'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Data/CfdiDataMapper.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>clave" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Data/CfdiDataMapper.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>regimen_fiscal_clave" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Data/CfdiDataMapper.php
+
+		-
+			message: '#^Static call to instance method Exception\:\:__construct\(\)\.$#'
+			identifier: method.staticCall
+			count: 1
+			path: app/Exceptions/Pac/CfdiAlreadyStampedException.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Receptor\:\:\$nombre_fiscal\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Resources/CfdiResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Receptor\:\:\$rfc\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Resources/CfdiResource.php
+
+		-
+			message: '#^Binary operation "\." between mixed and '' — '' results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 2
+			path: app/Filament/Resources/CfdiResource.php
+
+		-
+			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 2
+			path: app/Filament/Resources/CfdiResource.php
+
+		-
+			message: '#^Parameter \#1 \$components of method Filament\\Schemas\\Components\\Component\:\:schema\(\) expects array\<Illuminate\\Contracts\\Support\\Htmlable\|string\>\|Closure, array\<int, mixed\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Filament/Resources/CfdiResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Emisor\:\:\$razon_social\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Emisor\:\:\$rfc\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Receptor\:\:\$domicilio_fiscal_cp\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Receptor\:\:\$nombre_fiscal\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Receptor\:\:\$rfc\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 2
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 32
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \#1 \$callback of function array_map expects \(callable\(mixed\)\: mixed\)\|null, Closure\(array\)\: App\\Data\\CfdiConceptoImpuestoData given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \#1 \$num1 of function bcmul expects numeric\-string, non\-empty\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \#1 \$rows of method App\\Filament\\Resources\\CfdiResource\\Pages\\CreateCfdi\:\:mapConceptos\(\) expects array\<int, array\<string, mixed\>\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \#1 \$rows of method App\\Filament\\Resources\\CfdiResource\\Pages\\CreateCfdi\:\:mapRelacionados\(\) expects array\<int, array\<string, mixed\>\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \#2 \$array of function array_map expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \#2 \$num2 of function bcmul expects numeric\-string, non\-empty\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \$base of class App\\Data\\CfdiConceptoImpuestoData constructor expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \$cantidad of class App\\Data\\CfdiConceptoData constructor expects numeric\-string, non\-empty\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \$cfdi_relacionados_tipo of class App\\Data\\CfdiData constructor expects string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \$descuento of class App\\Data\\CfdiConceptoData constructor expects numeric\-string, non\-empty\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \$importe of class App\\Data\\CfdiConceptoData constructor expects numeric\-string, non\-empty\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \$importe of class App\\Data\\CfdiConceptoImpuestoData constructor expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \$tasa_o_cuota of class App\\Data\\CfdiConceptoImpuestoData constructor expects numeric\-string\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \$tipo of class App\\Data\\CfdiConceptoImpuestoData constructor expects ''retencion''\|''traslado'', string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \$tipo_cambio of class App\\Data\\CfdiData constructor expects numeric\-string\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \$tipo_comprobante of class App\\Data\\CfdiData constructor expects ''E''\|''I''\|''P'', string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Parameter \$valor_unitario of class App\\Data\\CfdiConceptoData constructor expects numeric\-string, non\-empty\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/CreateCfdi.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Emisor\:\:\$razon_social\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Emisor\:\:\$rfc\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Receptor\:\:\$domicilio_fiscal_cp\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Receptor\:\:\$nombre_fiscal\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Receptor\:\:\$rfc\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 33
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \#1 \$callback of function array_map expects \(callable\(mixed\)\: mixed\)\|null, Closure\(array\)\: App\\Data\\CfdiConceptoImpuestoData given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \#1 \$num1 of function bcmul expects numeric\-string, non\-empty\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \#1 \$rows of method App\\Filament\\Resources\\CfdiResource\\Pages\\EditCfdi\:\:mapConceptos\(\) expects array\<int, array\<string, mixed\>\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \#1 \$rows of method App\\Filament\\Resources\\CfdiResource\\Pages\\EditCfdi\:\:mapRelacionados\(\) expects array\<int, array\<string, mixed\>\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \#2 \$array of function array_map expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \#2 \$num2 of function bcmul expects numeric\-string, non\-empty\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \$base of class App\\Data\\CfdiConceptoImpuestoData constructor expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \$cantidad of class App\\Data\\CfdiConceptoData constructor expects numeric\-string, non\-empty\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \$descuento of class App\\Data\\CfdiConceptoData constructor expects numeric\-string, non\-empty\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \$importe of class App\\Data\\CfdiConceptoData constructor expects numeric\-string, non\-empty\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \$importe of class App\\Data\\CfdiConceptoImpuestoData constructor expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \$tasa_o_cuota of class App\\Data\\CfdiConceptoImpuestoData constructor expects numeric\-string\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \$tipo of class App\\Data\\CfdiConceptoImpuestoData constructor expects ''retencion''\|''traslado'', string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \$tipo_cambio of class App\\Data\\CfdiData constructor expects numeric\-string\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \$tipo_comprobante of class App\\Data\\CfdiData constructor expects ''E''\|''I''\|''P'', string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Parameter \$valor_unitario of class App\\Data\\CfdiConceptoData constructor expects numeric\-string, non\-empty\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:all\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Filament/Resources/CfdiResource/Pages/EditCfdi.php
+
+		-
+			message: '#^Anonymous function should return int\|null but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Filament/Resources/InvoiceSerieResource.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: app/Services/Pac/Finkok/FinkokPacService.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 2
+			path: app/Services/Pac/Finkok/FinkokSettingsFactory.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Emisor\:\:\$rfc\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Pac/Support/IdempotencyHash.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Receptor\:\:\$rfc\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Pac/Support/IdempotencyHash.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Services/Pac/Support/IdempotencyHash.php
+
+		-
+			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array\<int, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Pac/Support/IdempotencyHash.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>rfc" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Services/Pac/Support/IdempotencyHash.php

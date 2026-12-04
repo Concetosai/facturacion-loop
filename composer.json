@@ -1,0 +1,119 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "laravel/laravel",
+    "type": "project",
+    "description": "The skeleton application for the Laravel framework.",
+    "keywords": [
+        "laravel",
+        "framework"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.5",
+        "ext-bcmath": "*",
+        "eclipxe/cfdiutils": "^3.0.2",
+        "filament/filament": "^5.6.6",
+        "laravel/framework": "^13.12",
+        "laravel/scout": "^11.2",
+        "laravel/tinker": "^3.0.2",
+        "nunomaduro/essentials": "^1.2",
+        "phpcfdi/cfdi-cleaner": "^1.4",
+        "phpcfdi/credentials": "^1.3",
+        "phpcfdi/finkok": "^0.6.1",
+        "spatie/laravel-data": "^4.23.0",
+        "spatie/laravel-ray": "^1.43.9",
+        "typesense/typesense-php": "^6.0"
+    },
+    "require-dev": {
+        "fakerphp/faker": "*",
+        "laravel/pint": "*",
+        "mockery/mockery": "^1.6.12",
+        "nunomaduro/collision": "^8.9.4",
+        "pestphp/pest": "^4.7.0",
+        "pestphp/pest-plugin-laravel": "^4.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/",
+            "PhpOffice\\PhpSpreadsheet\\": "vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet",
+            "Composer\\Pcre\\": "vendor/composer/pcre/src",
+            "ZipStream\\": "vendor/maennchen/zipstream-php/src",
+            "Complex\\": "vendor/markbaker/complex/classes/src",
+            "Matrix\\": "vendor/markbaker/matrix/classes/src",
+            "PhpOffice\\WMF\\": "vendor/phpoffice/wmf/src/WMF"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "setup": [
+            "composer install",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan key:generate",
+            "@php artisan migrate --force",
+            "npm install",
+            "npm run build"
+        ],
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1 --timeout=0\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite --kill-others"
+        ],
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi",
+            "@php artisan filament:upgrade"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
+            "@php artisan boost:update --ansi"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi",
+            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
+            "@php artisan migrate --graceful --ansi"
+        ],
+        "pre-package-uninstall": [
+            "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ],
+        "update:version": [
+            "composer update && composer bump"
+        ],
+        "test:lint": "pint --test",
+        "lint": "pint",
+        "test:refactor": "rector --dry-run",
+        "refactor": "rector",
+        "test:types": "phpstan analyse",
+        "test:unit": "pest",
+        "test": [
+            "@php artisan config:clear --ansi",
+            "@test:lint",
+            "@test:refactor",
+            "@test:types",
+            "@test:unit"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

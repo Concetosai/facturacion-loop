@@ -1,0 +1,23 @@
+{
+    "agents": [
+        "claude_code"
+    ],
+    "cloud": false,
+    "guidelines": true,
+    "herd_mcp": false,
+    "mcp": true,
+    "nightwatch_mcp": false,
+    "packages": [
+        "filament/filament",
+        "filament/blueprint"
+    ],
+    "sail": true,
+    "skills": [
+        "laravel-best-practices",
+        "scout-development",
+        "pest-testing",
+        "analyse-with-phpstan",
+        "laravel-architecture",
+        "laravel-tdd"
+    ]
+}
