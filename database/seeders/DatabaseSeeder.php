@@ -12,15 +12,17 @@ final class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        User::factory()->create([
+        if (app()->environment('local')) {
+    User::firstOrCreate(
+        ['email' => 'test@example.com'],
+        [
             'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+            'password' => bcrypt('password'),
+        ]
+    );
+}
 
         $this->call([
             RegimenFiscalSeeder::class,
@@ -29,15 +31,23 @@ final class DatabaseSeeder extends Seeder
             MetodoPagoSeeder::class,
             CurrencySeeder::class,
             TipoDeComprobanteSeeder::class,
-            ImpuestoSeeder::class,      // Must run before TasaOCuotaSeeder (impuesto FK reference)
+            ImpuestoSeeder::class,
             TipoFactorSeeder::class,
-            TasaOCuotaSeeder::class,    // References c_Impuesto claves in impuesto column
+            TasaOCuotaSeeder::class,
             ObjetoImpSeeder::class,
             TipoRelacionSeeder::class,
             ClaveProdServSeeder::class,
             ClaveUnidadSeeder::class,
-            CustomUnitSeeder::class,           // Must run before TariffClassificationSeeder (FK target)
-            TariffClassificationSeeder::class, // References custom_units.code via custom_unit_code
+            CustomUnitSeeder::class,
+            TariffClassificationSeeder::class,
+            CountrySeeder::class,
+            StateSeeder::class,
+            IncotermSeeder::class,
+            AdminUserSeeder::class,
+            CountrySeeder::class,
+            StateSeeder::class,
+            IncotermSeeder::class,
+            AdminUserSeeder::class,
         ]);
     }
 }
