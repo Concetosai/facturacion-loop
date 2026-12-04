@@ -26,4 +26,4 @@ COPY nginx.conf /etc/nginx/sites-available/default
 
 EXPOSE 10000
 
-CMD php artisan migrate --force && service nginx start && php-fpm
+CMD php artisan migrate --force && php artisan db:seed --class=AdminUserSeeder --force && service nginx start && php-fpm
