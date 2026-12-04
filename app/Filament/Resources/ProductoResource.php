@@ -63,13 +63,23 @@ final class ProductoResource extends Resource
                         Select::make('clave_prod_serv')
                             ->label('Clave Producto/Servicio SAT')
                             ->searchable()
-                            ->getSearchResultsUsing(
-                                fn (string $search): array => ClaveProdServ::search($search)
-                                    ->take(50)
+                            ->getSearchResultsUsing(function (string $search): array {
+                                $term = '%'.$search.'%';
+
+                                return ClaveProdServ::query()
+                                    ->select(['clave', 'descripcion'])
+                                    ->where(function ($query) use ($term): void {
+                                        $query->where('clave', 'like', $term)
+                                            ->orWhere('descripcion', 'like', $term)
+                                            ->orWhere('palabras_similares', 'like', $term);
+                                    })
+                                    ->limit(50)
                                     ->get()
-                                    ->mapWithKeys(fn (ClaveProdServ $item): array => [$item->clave => $item->clave.' — '.$item->descripcion])
-                                    ->all()
-                            )
+                                    ->mapWithKeys(fn (ClaveProdServ $item): array => [
+                                        $item->clave => $item->clave.' — '.$item->descripcion,
+                                    ])
+                                    ->all();
+                            })
                             ->getOptionLabelUsing(function (?string $value): ?string {
                                 if ($value === null) {
                                     return null;
@@ -86,13 +96,23 @@ final class ProductoResource extends Resource
                         Select::make('clave_unidad')
                             ->label('Clave Unidad SAT')
                             ->searchable()
-                            ->getSearchResultsUsing(
-                                fn (string $search): array => ClaveUnidad::search($search)
-                                    ->take(50)
+                            ->getSearchResultsUsing(function (string $search): array {
+                                $term = '%'.$search.'%';
+
+                                return ClaveUnidad::query()
+                                    ->select(['clave', 'nombre'])
+                                    ->where(function ($query) use ($term): void {
+                                        $query->where('clave', 'like', $term)
+                                            ->orWhere('nombre', 'like', $term)
+                                            ->orWhere('descripcion', 'like', $term);
+                                    })
+                                    ->limit(50)
                                     ->get()
-                                    ->mapWithKeys(fn (ClaveUnidad $item): array => [$item->clave => $item->clave.' — '.$item->nombre])
-                                    ->all()
-                            )
+                                    ->mapWithKeys(fn (ClaveUnidad $item): array => [
+                                        $item->clave => $item->clave.' — '.$item->nombre,
+                                    ])
+                                    ->all();
+                            })
                             ->getOptionLabelUsing(function (?string $value): ?string {
                                 if ($value === null) {
                                     return null;
