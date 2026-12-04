@@ -24,6 +24,6 @@ RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cac
 
 COPY nginx.conf /etc/nginx/sites-available/default
 
-EXPOSE 80
+EXPOSE 10000
 
 CMD service nginx start && php-fpm
