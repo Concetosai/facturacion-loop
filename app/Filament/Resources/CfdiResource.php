@@ -281,8 +281,14 @@ final class CfdiResource extends Resource
                 TextInput::make('clave_prod_serv')
                     ->label('Clave ProdServ')
                     ->required(),
-                TextInput::make('clave_unidad')
+                Select::make('clave_unidad')
                     ->label('Clave Unidad')
+                    ->options(fn (): array => \App\Models\ClaveUnidad::query()
+                        ->orderBy('clave')
+                        ->get()
+                        ->mapWithKeys(fn ($u): array => [$u->clave => "{$u->clave} - {$u->nombre}"])
+                        ->all())
+                    ->searchable()
                     ->required(),
                 TextInput::make('no_identificacion')
                     ->label('No. identificación')
