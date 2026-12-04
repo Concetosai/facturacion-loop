@@ -16,19 +16,14 @@ use UnitEnum;
 
 final class CustomUnitResource extends Resource
 {
-    #[Override]
     protected static ?string $model = CustomUnit::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-scale';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Catálogos SAT';
 
-    #[Override]
     protected static ?string $modelLabel = 'Unidad Aduana';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Unidades Aduana';
 
     public static function form(Schema $schema): Schema

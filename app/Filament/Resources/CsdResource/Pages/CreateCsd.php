@@ -19,10 +19,8 @@ use RuntimeException;
 
 final class CreateCsd extends CreateRecord
 {
-    #[Override]
     protected static string $resource = CsdResource::class;
 
-    #[Override]
     protected static ?string $title = 'Subir Certificado de Sello Digital';
 
     public function form(Schema $schema): Schema

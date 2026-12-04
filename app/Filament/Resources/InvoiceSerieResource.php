@@ -25,19 +25,14 @@ use UnitEnum;
 
 final class InvoiceSerieResource extends Resource
 {
-    #[Override]
     protected static ?string $model = InvoiceSerie::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-hashtag';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Facturación';
 
-    #[Override]
     protected static ?string $modelLabel = 'Serie';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Series';
 
     public static function form(Schema $schema): Schema

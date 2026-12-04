@@ -16,19 +16,14 @@ use UnitEnum;
 
 final class ObjetoImpResource extends Resource
 {
-    #[Override]
     protected static ?string $model = ObjetoImp::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Catálogos SAT';
 
-    #[Override]
     protected static ?string $modelLabel = 'Objeto de Impuesto';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Objetos de Impuesto';
 
     public static function form(Schema $schema): Schema

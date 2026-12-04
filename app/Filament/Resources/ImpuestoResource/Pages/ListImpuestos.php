@@ -10,7 +10,6 @@ use Override;
 
 final class ListImpuestos extends ListRecords
 {
-    #[Override]
     protected static string $resource = ImpuestoResource::class;
 
     protected function getHeaderActions(): array

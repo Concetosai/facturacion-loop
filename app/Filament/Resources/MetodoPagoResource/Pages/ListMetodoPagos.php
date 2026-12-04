@@ -10,7 +10,6 @@ use Override;
 
 final class ListMetodoPagos extends ListRecords
 {
-    #[Override]
     protected static string $resource = MetodoPagoResource::class;
 
     protected function getHeaderActions(): array

@@ -13,7 +13,6 @@ use Override;
 
 final class ViewCfdi extends ViewRecord
 {
-    #[Override]
     protected static string $resource = CfdiResource::class;
 
     public function infolist(Schema $schema): Schema

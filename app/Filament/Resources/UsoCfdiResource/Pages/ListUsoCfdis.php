@@ -10,7 +10,6 @@ use Override;
 
 final class ListUsoCfdis extends ListRecords
 {
-    #[Override]
     protected static string $resource = UsoCfdiResource::class;
 
     protected function getHeaderActions(): array

@@ -17,19 +17,14 @@ use UnitEnum;
 
 final class RegimenFiscalResource extends Resource
 {
-    #[Override]
     protected static ?string $model = RegimenFiscal::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Catálogos SAT';
 
-    #[Override]
     protected static ?string $modelLabel = 'Régimen Fiscal';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Regímenes Fiscales';
 
     public static function form(Schema $schema): Schema

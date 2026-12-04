@@ -19,7 +19,6 @@ use RuntimeException;
 
 final class CreateCfdi extends CreateRecord
 {
-    #[Override]
     protected static string $resource = CfdiResource::class;
 
     /**

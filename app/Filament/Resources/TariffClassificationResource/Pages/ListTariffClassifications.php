@@ -11,7 +11,6 @@ use Override;
 
 final class ListTariffClassifications extends ListRecords
 {
-    #[Override]
     protected static string $resource = TariffClassificationResource::class;
 
     #[Override]

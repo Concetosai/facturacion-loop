@@ -10,7 +10,6 @@ use Override;
 
 final class ListCustomUnits extends ListRecords
 {
-    #[Override]
     protected static string $resource = CustomUnitResource::class;
 
     protected function getHeaderActions(): array

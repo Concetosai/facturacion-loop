@@ -16,19 +16,14 @@ use UnitEnum;
 
 final class MetodoPagoResource extends Resource
 {
-    #[Override]
     protected static ?string $model = MetodoPago::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Catálogos SAT';
 
-    #[Override]
     protected static ?string $modelLabel = 'Método de Pago';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Métodos de Pago';
 
     public static function form(Schema $schema): Schema

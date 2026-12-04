@@ -16,19 +16,14 @@ use UnitEnum;
 
 final class CurrencyResource extends Resource
 {
-    #[Override]
     protected static ?string $model = Currency::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-currency-dollar';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Catálogos SAT';
 
-    #[Override]
     protected static ?string $modelLabel = 'Moneda';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Monedas';
 
     public static function form(Schema $schema): Schema

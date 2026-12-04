@@ -10,7 +10,6 @@ use Override;
 
 final class ListRegimenFiscals extends ListRecords
 {
-    #[Override]
     protected static string $resource = RegimenFiscalResource::class;
 
     protected function getHeaderActions(): array

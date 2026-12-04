@@ -10,7 +10,6 @@ use Override;
 
 final class ListTipoDeComprobantes extends ListRecords
 {
-    #[Override]
     protected static string $resource = TipoDeComprobanteResource::class;
 
     protected function getHeaderActions(): array

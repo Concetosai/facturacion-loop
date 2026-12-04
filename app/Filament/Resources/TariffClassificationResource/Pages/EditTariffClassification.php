@@ -11,7 +11,6 @@ use Override;
 
 final class EditTariffClassification extends EditRecord
 {
-    #[Override]
     protected static string $resource = TariffClassificationResource::class;
 
     #[Override]

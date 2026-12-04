@@ -10,6 +10,5 @@ use Override;
 
 final class CreateTariffClassification extends CreateRecord
 {
-    #[Override]
     protected static string $resource = TariffClassificationResource::class;
 }

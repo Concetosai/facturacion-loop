@@ -15,7 +15,6 @@ use Override;
 
 final class EditProducto extends EditRecord
 {
-    #[Override]
     protected static string $resource = ProductoResource::class;
 
     /**

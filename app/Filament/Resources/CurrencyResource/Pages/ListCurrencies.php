@@ -10,7 +10,6 @@ use Override;
 
 final class ListCurrencies extends ListRecords
 {
-    #[Override]
     protected static string $resource = CurrencyResource::class;
 
     protected function getHeaderActions(): array

@@ -31,15 +31,12 @@ final class EmisorSettings extends Page implements HasForms
     #[Override]
     protected string $view = 'filament.pages.emisor-settings';
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-building-office';
 
     // Top-level nav item — NOT nested under a group (per locked decision)
 
-    #[Override]
     protected static ?string $navigationLabel = 'Emisor';
 
-    #[Override]
     protected static ?string $title = 'Configuración del Emisor';
 
     public function mount(): void

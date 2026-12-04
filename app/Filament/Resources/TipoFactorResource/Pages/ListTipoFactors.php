@@ -10,7 +10,6 @@ use Override;
 
 final class ListTipoFactors extends ListRecords
 {
-    #[Override]
     protected static string $resource = TipoFactorResource::class;
 
     protected function getHeaderActions(): array

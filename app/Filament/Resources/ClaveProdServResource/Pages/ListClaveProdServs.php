@@ -10,7 +10,6 @@ use Override;
 
 final class ListClaveProdServs extends ListRecords
 {
-    #[Override]
     protected static string $resource = ClaveProdServResource::class;
 
     protected function getHeaderActions(): array

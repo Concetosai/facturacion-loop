@@ -20,10 +20,8 @@ final class CsdExpiryWarningWidget extends Widget
     #[Override]
     protected int|string|array $columnSpan = 'full';
 
-    #[Override]
     protected static ?int $sort = -1;
 
-    #[Override]
     protected static bool $isLazy = true;
 
     public static function canView(): bool

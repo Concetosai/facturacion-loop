@@ -12,7 +12,6 @@ use Override;
 
 final class ViewCsd extends ViewRecord
 {
-    #[Override]
     protected static string $resource = CsdResource::class;
 
     public function infolist(Schema $schema): Schema

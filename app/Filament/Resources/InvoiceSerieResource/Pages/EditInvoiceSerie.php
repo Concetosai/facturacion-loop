@@ -11,7 +11,6 @@ use Override;
 
 final class EditInvoiceSerie extends EditRecord
 {
-    #[Override]
     protected static string $resource = InvoiceSerieResource::class;
 
     protected function getHeaderActions(): array

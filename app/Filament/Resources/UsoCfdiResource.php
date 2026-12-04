@@ -17,19 +17,14 @@ use UnitEnum;
 
 final class UsoCfdiResource extends Resource
 {
-    #[Override]
     protected static ?string $model = UsoCfdi::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Catálogos SAT';
 
-    #[Override]
     protected static ?string $modelLabel = 'Uso CFDI';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Usos CFDI';
 
     public static function form(Schema $schema): Schema

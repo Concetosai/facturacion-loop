@@ -10,7 +10,6 @@ use Override;
 
 final class ListFormaPagos extends ListRecords
 {
-    #[Override]
     protected static string $resource = FormaPagoResource::class;
 
     protected function getHeaderActions(): array

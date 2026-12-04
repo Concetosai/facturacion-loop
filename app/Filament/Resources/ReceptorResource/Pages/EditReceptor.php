@@ -15,7 +15,6 @@ use Override;
 
 final class EditReceptor extends EditRecord
 {
-    #[Override]
     protected static string $resource = ReceptorResource::class;
 
     protected function getHeaderActions(): array

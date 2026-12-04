@@ -24,19 +24,14 @@ use UnitEnum;
 
 final class CsdResource extends Resource
 {
-    #[Override]
     protected static ?string $model = Csd::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-shield-check';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Configuración';
 
-    #[Override]
     protected static ?string $modelLabel = 'Certificado de Sello Digital';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Certificados de Sello Digital';
 
     public static function form(Schema $schema): Schema

@@ -17,19 +17,14 @@ use UnitEnum;
 
 final class TasaOCuotaResource extends Resource
 {
-    #[Override]
     protected static ?string $model = TasaOCuota::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Catálogos SAT';
 
-    #[Override]
     protected static ?string $modelLabel = 'Tasa o Cuota';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Tasas o Cuotas';
 
     public static function form(Schema $schema): Schema

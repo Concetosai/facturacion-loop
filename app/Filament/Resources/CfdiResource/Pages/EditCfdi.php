@@ -21,7 +21,6 @@ use Override;
 
 final class EditCfdi extends EditRecord
 {
-    #[Override]
     protected static string $resource = CfdiResource::class;
 
     public function mount(int|string $record): void

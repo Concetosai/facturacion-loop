@@ -11,7 +11,6 @@ use Override;
 
 final class ListInvoiceSeries extends ListRecords
 {
-    #[Override]
     protected static string $resource = InvoiceSerieResource::class;
 
     protected function getHeaderActions(): array

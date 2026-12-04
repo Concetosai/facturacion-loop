@@ -24,19 +24,14 @@ use UnitEnum;
 
 final class TariffClassificationResource extends Resource
 {
-    #[Override]
     protected static ?string $model = TariffClassification::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Catálogos SAT';
 
-    #[Override]
     protected static ?string $modelLabel = 'Fracción Arancelaria';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Fracciones Arancelarias';
 
     public static function form(Schema $schema): Schema

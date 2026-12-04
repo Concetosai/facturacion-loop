@@ -11,7 +11,6 @@ use Override;
 
 final class ListProductos extends ListRecords
 {
-    #[Override]
     protected static string $resource = ProductoResource::class;
 
     protected function getHeaderActions(): array

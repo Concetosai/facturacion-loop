@@ -10,7 +10,6 @@ use Override;
 
 final class ListObjetoImps extends ListRecords
 {
-    #[Override]
     protected static string $resource = ObjetoImpResource::class;
 
     protected function getHeaderActions(): array

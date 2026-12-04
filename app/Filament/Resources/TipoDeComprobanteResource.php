@@ -16,19 +16,14 @@ use UnitEnum;
 
 final class TipoDeComprobanteResource extends Resource
 {
-    #[Override]
     protected static ?string $model = TipoDeComprobante::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Catálogos SAT';
 
-    #[Override]
     protected static ?string $modelLabel = 'Tipo de Comprobante';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Tipos de Comprobante';
 
     public static function form(Schema $schema): Schema

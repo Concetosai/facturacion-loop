@@ -11,7 +11,6 @@ use Override;
 
 final class ListReceptores extends ListRecords
 {
-    #[Override]
     protected static string $resource = ReceptorResource::class;
 
     protected function getHeaderActions(): array

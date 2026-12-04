@@ -12,7 +12,6 @@ use Override;
 
 final class ListCfdis extends ListRecords
 {
-    #[Override]
     protected static string $resource = CfdiResource::class;
 
     public function getPollingInterval(): ?string

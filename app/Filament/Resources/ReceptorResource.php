@@ -31,19 +31,14 @@ use UnitEnum;
 
 final class ReceptorResource extends Resource
 {
-    #[Override]
     protected static ?string $model = Receptor::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-users';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Entidades';
 
-    #[Override]
     protected static ?string $modelLabel = 'Receptor';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Receptores';
 
     public static function form(Schema $schema): Schema

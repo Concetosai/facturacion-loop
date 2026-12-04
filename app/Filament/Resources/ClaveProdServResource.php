@@ -16,19 +16,14 @@ use UnitEnum;
 
 final class ClaveProdServResource extends Resource
 {
-    #[Override]
     protected static ?string $model = ClaveProdServ::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Catálogos SAT';
 
-    #[Override]
     protected static ?string $modelLabel = 'Clave Producto/Servicio';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Claves de Producto/Servicio';
 
     public static function form(Schema $schema): Schema

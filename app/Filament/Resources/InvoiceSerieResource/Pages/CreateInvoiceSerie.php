@@ -10,7 +10,6 @@ use Override;
 
 final class CreateInvoiceSerie extends CreateRecord
 {
-    #[Override]
     protected static string $resource = InvoiceSerieResource::class;
 
     protected function getRedirectUrl(): string

@@ -16,19 +16,14 @@ use UnitEnum;
 
 final class TipoFactorResource extends Resource
 {
-    #[Override]
     protected static ?string $model = TipoFactor::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Catálogos SAT';
 
-    #[Override]
     protected static ?string $modelLabel = 'Tipo de Factor';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Tipos de Factor';
 
     public static function form(Schema $schema): Schema

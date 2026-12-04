@@ -44,19 +44,14 @@ use UnitEnum;
 
 final class ProductoResource extends Resource
 {
-    #[Override]
     protected static ?string $model = Producto::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-cube';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Entidades';
 
-    #[Override]
     protected static ?string $modelLabel = 'Producto / Servicio';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Productos / Servicios';
 
     public static function form(Schema $schema): Schema
@@ -347,7 +342,6 @@ final class ProductoResource extends Resource
         ];
     }
 
-    #[Override]
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()

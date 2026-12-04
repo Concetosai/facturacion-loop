@@ -13,7 +13,6 @@ use Override;
 
 final class CreateReceptor extends CreateRecord
 {
-    #[Override]
     protected static string $resource = ReceptorResource::class;
 
     /**

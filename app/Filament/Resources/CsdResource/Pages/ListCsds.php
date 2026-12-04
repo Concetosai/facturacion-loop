@@ -11,7 +11,6 @@ use Override;
 
 final class ListCsds extends ListRecords
 {
-    #[Override]
     protected static string $resource = CsdResource::class;
 
     protected function getHeaderActions(): array

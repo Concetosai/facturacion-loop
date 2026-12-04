@@ -16,19 +16,14 @@ use UnitEnum;
 
 final class TipoRelacionResource extends Resource
 {
-    #[Override]
     protected static ?string $model = TipoRelacion::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Catálogos SAT';
 
-    #[Override]
     protected static ?string $modelLabel = 'Tipo de Relación';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'Tipos de Relación';
 
     public static function form(Schema $schema): Schema
