@@ -25,7 +25,6 @@ final class Currency extends Model
     /** @use HasFactory<CurrencyFactory> */
     use HasFactory;
 
-    #[Override]
     public $incrementing = false;
 
     /**

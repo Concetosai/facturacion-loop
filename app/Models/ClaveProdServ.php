@@ -43,7 +43,6 @@ final class ClaveProdServ extends Model
 
     use Searchable;
 
-    #[Override]
     public $incrementing = false;
 
     /**

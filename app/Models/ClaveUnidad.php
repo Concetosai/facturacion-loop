@@ -39,7 +39,6 @@ final class ClaveUnidad extends Model
 
     use Searchable;
 
-    #[Override]
     public $incrementing = false;
 
     /**

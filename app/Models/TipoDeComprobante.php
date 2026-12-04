@@ -23,7 +23,6 @@ final class TipoDeComprobante extends Model
     /** @use HasFactory<TipoDeComprobanteFactory> */
     use HasFactory;
 
-    #[Override]
     public $incrementing = false;
 
     /**

@@ -25,7 +25,6 @@ final class RegimenFiscal extends Model
     /** @use HasFactory<RegimenFiscalFactory> */
     use HasFactory;
 
-    #[Override]
     public $incrementing = false;
 
     /**

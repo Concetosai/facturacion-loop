@@ -14,10 +14,8 @@ final class CsdExpiryWarningWidget extends Widget
 
     public ?int $daysRemaining = null;
 
-    #[Override]
     protected string $view = 'filament.widgets.csd-expiry-warning';
 
-    #[Override]
     protected int|string|array $columnSpan = 'full';
 
     protected static ?int $sort = -1;

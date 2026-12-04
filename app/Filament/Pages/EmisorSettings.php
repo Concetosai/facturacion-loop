@@ -28,7 +28,6 @@ final class EmisorSettings extends Page implements HasForms
     /** @var array<string, mixed> */
     public ?array $data = [];
 
-    #[Override]
     protected string $view = 'filament.pages.emisor-settings';
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-building-office';

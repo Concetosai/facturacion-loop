@@ -23,7 +23,6 @@ final class MetodoPago extends Model
     /** @use HasFactory<MetodoPagoFactory> */
     use HasFactory;
 
-    #[Override]
     public $incrementing = false;
 
     /**

@@ -23,13 +23,10 @@ final class CustomUnit extends Model
 
     use Searchable;
 
-    #[Override]
     public $incrementing = false;
 
-    #[Override]
     protected $primaryKey = 'code';
 
-    #[Override]
     protected $keyType = 'string';
 
     /**

@@ -24,7 +24,6 @@ final class FormaPago extends Model
     /** @use HasFactory<FormaPagoFactory> */
     use HasFactory;
 
-    #[Override]
     public $incrementing = false;
 
     /**

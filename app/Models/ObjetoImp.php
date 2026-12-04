@@ -23,7 +23,6 @@ final class ObjetoImp extends Model
     /** @use HasFactory<ObjetoImpFactory> */
     use HasFactory;
 
-    #[Override]
     public $incrementing = false;
 
     /**

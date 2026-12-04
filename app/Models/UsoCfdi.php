@@ -25,7 +25,6 @@ final class UsoCfdi extends Model
     /** @use HasFactory<UsoCfdiFactory> */
     use HasFactory;
 
-    #[Override]
     public $incrementing = false;
 
     /**

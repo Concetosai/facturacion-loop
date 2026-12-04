@@ -27,13 +27,11 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 final class SatExportCsv extends Command
 {
     /** @var string */
-    #[Override]
     protected $signature = 'sat:export-csv
                             {--source= : Path to the XLS file (default: database/data/catCFDI_V_4_20260212.xls)}
                             {--output= : Output directory for CSV files (default: database/data)}';
 
     /** @var string */
-    #[Override]
     protected $description = 'Export SAT CFDI catalog sheets from XLS to normalized CSV files in database/data/';
 
     /**

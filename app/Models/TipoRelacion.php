@@ -23,7 +23,6 @@ final class TipoRelacion extends Model
     /** @use HasFactory<TipoRelacionFactory> */
     use HasFactory;
 
-    #[Override]
     public $incrementing = false;
 
     /**

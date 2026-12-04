@@ -24,7 +24,6 @@ final class Impuesto extends Model
     /** @use HasFactory<ImpuestoFactory> */
     use HasFactory;
 
-    #[Override]
     public $incrementing = false;
 
     /**
