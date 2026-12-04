@@ -1,4 +1,4 @@
-FROM php:8.5-fpm
+FROM php:8.4-fpm
 
 RUN apt-get update && apt-get install -y \
     nginx \
@@ -8,17 +8,16 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     libicu-dev \
     libxml2-dev \
-    libxslt1-dev \
     nodejs \
     npm \
-    && docker-php-ext-install pdo pdo_pgsql pdo_mysql zip intl bcmath soap xsl opcache
+    && docker-php-ext-install pdo pdo_pgsql pdo_mysql zip intl bcmath opcache
 
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
 COPY . /var/www/html
 WORKDIR /var/www/html
 
-RUN composer install --no-dev --optimize-autoloader
+RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs
 RUN npm install && npm run build
 
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
