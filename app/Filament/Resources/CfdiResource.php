@@ -41,19 +41,14 @@ use UnitEnum;
 
 final class CfdiResource extends Resource
 {
-    #[Override]
     protected static ?string $model = Cfdi::class;
 
-    #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
-    #[Override]
     protected static string|UnitEnum|null $navigationGroup = 'Facturación';
 
-    #[Override]
     protected static ?string $modelLabel = 'CFDI';
 
-    #[Override]
     protected static ?string $pluralModelLabel = 'CFDIs';
 
     public static function form(Schema $schema): Schema
@@ -139,7 +134,6 @@ final class CfdiResource extends Resource
         ];
     }
 
-    #[Override]
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()
